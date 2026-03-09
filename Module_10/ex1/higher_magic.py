@@ -25,15 +25,18 @@ def spell_sequence(spells: list[callable]) -> callable:
 
 
 def main() -> None:
+    print("=== Testing spell combiner ===")
     combined = spell_combiner(
         lambda target: f"Fireball hits {target}",
         lambda target: f"Heals {target}"
     )
     print(combined("Dragon"))
 
+    print("\n=== Testing power amplifier ===")
     mega = power_amplifier(lambda power: power, 3)
     print(f"Original: 10, Amplified: {mega(10)}")
 
+    print("\n=== Testing conditional caster ===")
     caster = conditional_caster(
         lambda power: power >= 50,
         lambda power: f"Spell cast with {power} power!"
@@ -41,6 +44,7 @@ def main() -> None:
     print(caster(80))
     print(caster(20))
 
+    print("\n=== Testing spell sequence ===")
     sequence = spell_sequence([
         lambda target: f"Fireball hits {target}",
         lambda target: f"Ice hits {target}",
